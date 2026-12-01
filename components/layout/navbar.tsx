@@ -1,0 +1,231 @@
+"use client"
+
+import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
+import { ArrowUpRight, Menu, X } from "lucide-react"
+import { ThemeToggle } from "@/components/layout/theme-toggle"
+import {
+  ScrollTrigger,
+  ensureGsapRegistered,
+  scrollToTarget,
+  useGSAP,
+} from "@/lib/gsap"
+import { cn } from "@/lib/utils"
+
+const NAV_ITEMS = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
+  { id: "certifications", label: "Certifications" },
+  { id: "contact", label: "Contact" },
+]
+
+export function Navbar() {
+  const [activeId, setActiveId] = React.useState("home")
+  const [scrolled, setScrolled] = React.useState(false)
+  const [mobileOpen, setMobileOpen] = React.useState(false)
+  const navRef = React.useRef<HTMLElement | null>(null)
+
+  useGSAP(
+    () => {
+      ensureGsapRegistered()
+
+      const scrollWatch = ScrollTrigger.create({
+        start: 24,
+        end: "max",
+        onUpdate: (self) => {
+          setScrolled(self.scroll() > 24)
+        },
+      })
+
+      const sectionTriggers = NAV_ITEMS.map((item) => {
+        const el = document.getElementById(item.id)
+        if (!el) return null
+        return ScrollTrigger.create({
+          trigger: el,
+          start: "top 40%",
+          end: "bottom 40%",
+          onEnter: () => setActiveId(item.id),
+          onEnterBack: () => setActiveId(item.id),
+        })
+      })
+
+      return () => {
+        scrollWatch.kill()
+        sectionTriggers.forEach((t) => t?.kill())
+      }
+    },
+    { scope: navRef }
+  )
+
+  React.useEffect(() => {
+    if (!mobileOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [mobileOpen])
+
+  const navigateTo = (id: string) => {
+    setMobileOpen(false)
+    scrollToTarget(id === "home" ? 0 : `#${id}`, id === "home" ? 0 : 76)
+  }
+
+  return (
+    <>
+      <header
+        ref={navRef}
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 h-[72px] border-b transition-colors duration-200 backdrop-blur-md",
+          scrolled
+            ? "border-[var(--border-subtle)] bg-[var(--nav-bg)]"
+            : "border-transparent bg-[var(--nav-bg)]/80"
+        )}
+      >
+        <div className="section-container flex h-full items-center justify-between gap-4">
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault()
+              navigateTo("home")
+            }}
+            data-cursor="interactive"
+            className="font-heading whitespace-nowrap text-[17px] font-semibold tracking-tight text-[var(--text-primary)] transition-opacity hover:opacity-80"
+          >
+            Archit Gupta
+          </a>
+
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-1 lg:flex"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigateTo(item.id)
+                  }}
+                  aria-current={isActive ? "page" : undefined}
+                  data-cursor="interactive"
+                  className={cn(
+                    "relative inline-flex h-11 items-center rounded-lg px-3 text-[14px] font-medium transition-colors duration-150",
+                    isActive
+                      ? "text-[var(--text-primary)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  )}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3 bottom-1.5 h-[2px] rounded-full bg-[var(--accent)]"
+                    />
+                  )}
+                </a>
+              )
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
+
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateTo("contact")
+              }}
+              data-cursor="interactive"
+              className="hidden h-11 items-center gap-1.5 rounded-xl border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 text-sm font-medium text-[var(--bg-primary)] transition-all duration-150 hover:-translate-y-px hover:border-[var(--accent-strong)] hover:bg-[var(--accent-strong)] hover:text-white sm:inline-flex"
+            >
+              Let&apos;s Connect
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation-drawer"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] lg:hidden"
+            >
+              {mobileOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-navigation-drawer"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-0 bottom-0 top-[72px] z-30 flex flex-col justify-between overflow-y-auto border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-6 py-8 lg:hidden"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeId === item.id
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateTo(item.id)
+                    }}
+                    className={cn(
+                      "flex h-13 items-center justify-between rounded-xl px-4 font-heading text-lg font-medium transition-colors",
+                      isActive
+                        ? "bg-[var(--bg-secondary)] text-[var(--text-primary)]"
+                        : "text-[var(--text-muted)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]"
+                    )}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                    )}
+                  </a>
+                )
+              })}
+            </nav>
+
+            <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigateTo("contact")
+                }}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--text-primary)] px-5 text-base font-medium text-[var(--bg-primary)]"
+              >
+                Let&apos;s Connect
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
