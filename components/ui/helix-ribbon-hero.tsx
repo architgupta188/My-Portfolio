@@ -30,16 +30,19 @@ export interface HelixRibbonHeroProps {
   greeting?: string
   /** Second line, set under the first. */
   name?: string
-  portrait?: string
+  portrait?: string | null
   portraitAlt?: string
   /** Aspect ratio (width / height) of the portrait frame; landscape pixel-art uses ~1.48. */
   portraitAspect?: number
+  /** Optional soft-blended portrait displayed on the right side of the hero stage. */
+  backdropPortrait?: string
+  backdropPortraitAlt?: string
   /** Up to twelve ride the ribbon; the first six fill the closing grid. */
   projects?: HelixProject[]
   brand?: string
   links?: { label: string; href: string }[]
   cta?: { label: string; href: string }
-  secondaryCta?: { label: string; href: string }
+  secondaryCta?: { label: string; href: string; download?: string }
   /** Small label beside the headline. */
   count?: string
   bio?: string
@@ -67,10 +70,10 @@ export interface HelixRibbonHeroProps {
 const DEFAULT_PROJECTS: HelixProject[] = [
   { src: "/images/projects/ventureiq.png", title: "VentureIQ" },
   { src: "/images/projects/ecotoy-scanner.png", title: "EcoToy Scanner" },
+  { src: "/images/projects/pulsemetrics.png", title: "PulseMetrics" },
   { src: "/images/projects/dsa-tracker.png", title: "DSA Tracker" },
   { src: "/images/projects/movie-ratings-clustering.png", title: "Movie Ratings Analysis" },
   { src: "/images/projects/design-computing.png", title: "Design Computing" },
-  { src: "/images/projects/coming-soon.png", title: "More Projects Coming Soon" },
 ]
 
 const DEFAULT_LINKS = [
@@ -149,13 +152,17 @@ const CSS = [
   ".hrh-root{position:relative;width:100%;isolation:isolate}",
   ".hrh-root img{max-width:none;display:block}",
   ".hrh-stage{position:sticky;top:0;overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:var(--font-manrope),'Manrope',ui-sans-serif,system-ui,sans-serif;transition:background-color 220ms ease,color 220ms ease}",
-  ".hrh-view{position:absolute;inset:0;perspective-origin:50% 50%}",
+  ".hrh-view{position:absolute;inset:0;z-index:2;perspective-origin:50% 50%}",
+  ".hrh-backdrop{position:absolute;right:0;top:58px;bottom:0;width:clamp(320px,38vw,520px);z-index:1;pointer-events:none;overflow:hidden;will-change:opacity,transform}",
+  ".hrh-backdrop-inner{position:relative;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 54% 52%,#000 18%,rgba(0,0,0,0.62) 48%,rgba(0,0,0,0.16) 76%,transparent 96%);mask-image:radial-gradient(ellipse 50% 50% at 54% 52%,#000 18%,rgba(0,0,0,0.62) 48%,rgba(0,0,0,0.16) 76%,transparent 96%)}",
+  ".hrh-backdrop img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;transform:scale(1.04);opacity:0.46;filter:saturate(0.84) contrast(1.03)}",
+  "html.dark .hrh-backdrop img{opacity:0.35;filter:saturate(0.88) contrast(1.06) brightness(0.95)}",
   ".hrh-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-screw,.hrh-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden;border-radius:2px}",
-  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--font-anton),Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
+  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--font-manrope),'Manrope',var(--font-poppins),ui-sans-serif,system-ui,sans-serif;font-weight:500;line-height:1;letter-spacing:-0.025em;text-transform:uppercase}",
   ".hrh-ch{display:inline-block}",
-  ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:#141226;border-radius:8px;border:1px solid var(--hrh-border);box-shadow:0 16px 36px -14px rgba(18,16,38,0.45)}",
+  ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:#141226;border-radius:10px;border:1px solid var(--hrh-border);box-shadow:0 16px 36px -14px rgba(18,16,38,0.42)}",
   ".hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}",
   ".hrh-root[data-ready=true] .hrh-ch{animation:hrh-rise .7s cubic-bezier(.2,.75,.2,1) both}",
   ".hrh-root[data-ready=true] .hrh-port{animation:hrh-port .8s cubic-bezier(.2,.75,.2,1) .32s both}",
@@ -186,7 +193,7 @@ const CSS = [
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
   "@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}",
   "@keyframes hrh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
-  "@media (max-width:719px){.hrh-links{display:none}.hrh-foot{gap:14px}.hrh-hint{display:none}}",
+  "@media (max-width:719px){.hrh-links{display:none}.hrh-foot{gap:14px}.hrh-hint{display:none}.hrh-backdrop{right:0;width:100vw}.hrh-backdrop img{opacity:0.2}html.dark .hrh-backdrop img{opacity:0.17}}",
   "@media (prefers-reduced-motion:reduce){.hrh-root[data-ready=true] .hrh-ch,.hrh-root[data-ready=true] .hrh-port,.hrh-root[data-ready=true] .hrh-fade{animation:none}}",
 ].join("\n")
 
@@ -206,9 +213,11 @@ export default function HelixRibbonHero({
   mobileScreens = 2.4,
   greeting = "Hey, I'm",
   name = "Archit Gupta",
-  portrait = "/images/hero/developer-workspace.jpg",
+  portrait,
   portraitAlt = "Pixel-art illustration of a fictional developer at a neon-lit multi-monitor coding desk",
   portraitAspect = 1.48,
+  backdropPortrait,
+  backdropPortraitAlt = "Developer portrait",
   projects = DEFAULT_PROJECTS,
   brand = "Archit Gupta",
   links = DEFAULT_LINKS,
@@ -240,6 +249,7 @@ export default function HelixRibbonHero({
   const countRef = React.useRef(null as HTMLDivElement | null)
   const footRef = React.useRef(null as HTMLDivElement | null)
   const gridRef = React.useRef(null as HTMLDivElement | null)
+  const backdropRef = React.useRef(null as HTMLDivElement | null)
 
   // The ribbon's lower end leaves the screen last, while the grid lands, so
   // the grid's six sit at its upper end and are gone before their tiles arrive.
@@ -294,7 +304,6 @@ export default function HelixRibbonHero({
       !screw ||
       !l1 ||
       !l2 ||
-      !port ||
       !countEl ||
       !foot ||
       !grid
@@ -384,23 +393,26 @@ export default function HelixRibbonHero({
       l2.style.fontSize = "100px"
       const w1 = l1.offsetWidth
       const w2 = l2.offsetWidth
-      const cap = 0.86
-      const base = 0.925
+      const cap = 0.72
+      const base = 0.86
       const lead1 = l1.querySelector("[data-lead]") as HTMLElement | null
       const rawO2 = lead1 ? lead1.offsetWidth / 100 : 0.5
-      const o2 = mobile ? 0 : rawO2 * 0.65
-      const pw = cap * portraitAspect
-      const gap = 0.08
-      const lg = cap * 0.22
+      const o2 = mobile ? 0 : rawO2 * 0.56
+      const hasInlinePortrait = Boolean(port)
+      const pw = hasInlinePortrait ? cap * portraitAspect : 0
+      const gap = hasInlinePortrait ? 0.1 : 0
+      const lg = cap * 0.24
       const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100)
       const bh = cap * 2 + lg
+      const desktopWidthRatio = backdropPortrait && W >= 1024 ? 0.64 : 0.8
       const f = Math.min(
-        ((mobile ? 0.9 : 0.8) * W) / bw,
-        ((mobile ? 0.34 : 0.44) * H) / bh
+        ((mobile ? 0.9 : desktopWidthRatio) * W) / bw,
+        ((mobile ? 0.3 : 0.38) * H) / bh
       )
       const capH = cap * f
-      const left = -(bw * f) / 2 + (mobile ? 0 : W * 0.01)
-      const topOffset = hideNav ? (mobile ? -0.04 : -0.02) : mobile ? -0.08 : -0.06
+      const leftShift = backdropPortrait && W >= 1024 ? -W * 0.08 : mobile ? 0 : W * 0.01
+      const left = -(bw * f) / 2 + leftShift
+      const topOffset = hideNav ? (mobile ? -0.04 : -0.01) : mobile ? -0.08 : -0.06
       const topY = H * topOffset - (bh * f) / 2
       const place = (el: HTMLElement, x: number, capTop: number) => {
         el.style.fontSize = px(f / s)
@@ -411,10 +423,12 @@ export default function HelixRibbonHero({
       place(l2, left + o2 * f, topY + capH + lg * f)
       L.l1x = left
       L.l2x = left + o2 * f
-      port.style.width = px((pw * f) / s)
-      port.style.height = px(capH / s)
-      port.dataset.x = String((left + (w1 / 100 + gap) * f) / s)
-      port.dataset.y = String(topY / s)
+      if (port) {
+        port.style.width = px((pw * f) / s)
+        port.style.height = px(capH / s)
+        port.dataset.x = String((left + (w1 / 100 + gap) * f) / s)
+        port.dataset.y = String(topY / s)
+      }
 
       // Count placement
       const ch = countEl.offsetHeight
@@ -479,7 +493,7 @@ export default function HelixRibbonHero({
         el.style.opacity = calm ? String(out) : hd.gone ? "0" : "1"
       }
       setHead(l1, calm ? 0 : hd.l1 * shift)
-      setHead(port, calm ? 0 : hd.l1 * shift)
+      if (port) setHead(port, calm ? 0 : hd.l1 * shift)
       setHead(l2, calm ? 0 : hd.l2 * shift)
       const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1])
       foot.style.opacity = String(1 - bioT)
@@ -488,6 +502,13 @@ export default function HelixRibbonHero({
       const cT = calm ? 1 - out : seg(p, PHASE.split[0], PHASE.split[0] + 0.08)
       countEl.style.opacity = String(1 - cT)
       countEl.style.transform = "translateX(" + px(-cT * 30) + ")"
+      if (backdropRef.current) {
+        const bpOut = calm ? 1 - out : easeOut(seg(p, 0.01, 0.16))
+        backdropRef.current.style.opacity = String(1 - bpOut)
+        backdropRef.current.style.visibility = bpOut >= 0.99 ? "hidden" : "visible"
+        backdropRef.current.style.transform =
+          "translate3d(0," + px(bpOut * -24) + ",0)"
+      }
 
       // Helix
       const hx = helix(p)
@@ -676,7 +697,9 @@ export default function HelixRibbonHero({
     autoPlay,
     greeting,
     name,
+    portrait,
     portraitAspect,
+    backdropPortrait,
     hideNav,
     topInset,
     ribbon.length,
@@ -733,6 +756,23 @@ export default function HelixRibbonHero({
         className="hrh-stage"
         style={{ height, width: "100%" }}
       >
+        {backdropPortrait && (
+          <div
+            ref={backdropRef}
+            className="hrh-backdrop"
+            aria-hidden="true"
+          >
+            <div className="hrh-backdrop-inner hrh-fade">
+              <img
+                src={backdropPortrait}
+                alt={backdropPortraitAlt}
+                width={445}
+                height={760}
+                draggable={false}
+              />
+            </div>
+          </div>
+        )}
         <div ref={viewRef} className="hrh-view">
           <div className="hrh-scene">
             <h1
@@ -749,16 +789,18 @@ export default function HelixRibbonHero({
                 0.08 + (firstWord.length + 1) * 0.045
               )}
             </h1>
-            <div ref={portRef} className="hrh-port">
-              <img
-                src={portrait}
-                alt={portraitAlt}
-                width={840}
-                height={564}
-                style={{ maxWidth: "none" }}
-                draggable={false}
-              />
-            </div>
+            {portrait && (
+              <div ref={portRef} className="hrh-port">
+                <img
+                  src={portrait}
+                  alt={portraitAlt}
+                  width={840}
+                  height={564}
+                  style={{ maxWidth: "none" }}
+                  draggable={false}
+                />
+              </div>
+            )}
             <div ref={l2Ref} className="hrh-line" aria-hidden="true">
               {letters(name, 0.3)}
             </div>
@@ -838,6 +880,7 @@ export default function HelixRibbonHero({
               {secondaryCta && (
                 <a
                   href={secondaryCta.href}
+                  download={secondaryCta.download}
                   onClick={(e) => handleLinkClick(e, secondaryCta.href)}
                   data-cursor="interactive"
                   className="hrh-btn hrh-btn-secondary"

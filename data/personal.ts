@@ -32,7 +32,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   tagline: "I turn complex problems into practical digital solutions.",
   supportingMessage:
     "I'm a Computer Science student who enjoys building software, exploring new technologies, working with data, and turning ideas into functional products.",
-  location: "India",
+  location: "Jaipur, Rajasthan\nDhanbad, Jharkhand",
   availability: "Open to Internships & Entry-Level Roles",
   availabilityDetail:
     "Available for Software Development, Frontend, Full-Stack, Backend, Data Analytics, Data Science, and QA opportunities.",
@@ -58,15 +58,13 @@ export const PERSONAL_INFO: PersonalInfo = {
     "Beyond coding, I have developed coordination and leadership experience through my role as Head of Events & Logistics at Apex Club MUJ.",
     "I'm interested in opportunities where I can learn, contribute, and grow as a software professional.",
   ],
-  // Replace null with your verified email address when ready to publish
-  email: null,
-  emailSetupNote: "Add your email address in data/personal.ts to enable one-click copy.",
+  email: "architgupta188@gmail.com",
+  emailSetupNote: "Click to copy architgupta188@gmail.com.",
   githubUsername: "architgupta188",
   githubUrl: "https://github.com/architgupta188",
   resume: {
-    // Place your resume PDF at public/documents/resume.pdf and set isPlaceholder to false
     pdfPath: "/documents/resume.pdf",
-    isPlaceholder: true,
-    lastUpdatedLabel: "Resume PDF pending upload",
+    isPlaceholder: false,
+    lastUpdatedLabel: "Updated Resume PDF",
   },
 }

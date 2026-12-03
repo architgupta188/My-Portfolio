@@ -64,11 +64,11 @@ export function CertificationsSection() {
             Verified credentials &amp; learning tracks
           </h2>
           <p className="mt-3 max-w-2xl text-base text-[var(--text-muted)]">
-            Completed certifications in applied AI workflows and Agile software project management. Official verification links and certificate files can be dropped in cleanly.
+            Completed certifications in applied AI workflows and Agile software project management, with official credential links available for inspection.
           </p>
         </div>
 
-        <div className="cert-reveal mt-10 grid gap-6 md:grid-cols-2">
+        <div className="cert-reveal mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {CERTIFICATIONS.map((cert) => (
             <article
               key={cert.id}

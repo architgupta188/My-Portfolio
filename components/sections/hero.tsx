@@ -61,9 +61,8 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
       greeting="Hey, I'm"
       name={PERSONAL_INFO.name}
       brand={PERSONAL_INFO.name}
-      portrait="/images/hero/developer-workspace.jpg"
-      portraitAlt="Retro-futuristic pixel-art illustration of a fictional developer working at a neon-lit multi-monitor setup"
-      portraitAspect={1.48}
+      backdropPortrait="/images/hero/archit-portrait.jpg"
+      backdropPortraitAlt="Archit Gupta standing at Manipal University Jaipur"
       projects={helixProjects}
       count="( 05+ PROJECTS )"
       bio={PERSONAL_INFO.tagline}
@@ -71,7 +70,11 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
       cta={{ label: "Let's Connect", href: "#contact" }}
       secondaryCta={
         resumeReady
-          ? { label: "Download Resume", href: PERSONAL_INFO.resume.pdfPath }
+          ? {
+              label: "Download Resume",
+              href: PERSONAL_INFO.resume.pdfPath,
+              download: "Archit_Gupta_Resume.pdf",
+            }
           : { label: "Download Resume", href: "#resume" }
       }
       background={isDark ? "#0D0C1B" : "#F1F0FF"}

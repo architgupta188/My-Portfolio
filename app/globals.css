@@ -81,7 +81,7 @@ html.dark {
 }
 
 .font-display {
-  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  font-family: var(--font-manrope), var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
 .skip-link {

@@ -5,7 +5,6 @@ export type ProjectCategory =
   | "Frontend"
   | "Data Science"
   | "Computational Design"
-  | "Upcoming"
 
 export interface ProjectEntry {
   id: string
@@ -34,7 +33,6 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "Frontend",
   "Data Science",
   "Computational Design",
-  "Upcoming",
 ]
 
 export const PROJECTS: ProjectEntry[] = [
@@ -67,7 +65,7 @@ export const PROJECTS: ProjectEntry[] = [
     image: "/images/projects/ventureiq.png",
     imageAlt:
       "VentureIQ startup validation dashboard preview displaying AI feedback and market analysis interface",
-    githubUrl: null,
+    githubUrl: "https://github.com/architgupta188/Stact-up-Project-Tool",
     liveUrl: null,
     statusLabel: "Full-Stack & AI",
   },
@@ -103,9 +101,43 @@ export const PROJECTS: ProjectEntry[] = [
     image: "/images/projects/ecotoy-scanner.png",
     imageAlt:
       "EcoToy Scanner application preview showing toy sustainability analysis, environmental score, and eco alternatives",
-    githubUrl: null,
+    githubUrl: "https://github.com/architgupta188/ecoscanner",
     liveUrl: null,
     statusLabel: "AI & Web App",
+  },
+  {
+    id: "pulsemetrics",
+    slug: "pulsemetrics",
+    title: "PulseMetrics — Analytics & Campaign KPI Dashboard",
+    shortTitle: "PulseMetrics",
+    category: "Full-Stack",
+    categories: ["Full-Stack", "Data Science", "Frontend"],
+    description:
+      "A full-stack analytics dashboard for website traffic and campaign performance monitoring using interactive KPI views and REST APIs.",
+    problem:
+      "Marketing and product teams need an integrated view of traffic trajectories, conversion funnels, and campaign metrics without switching tools.",
+    solution:
+      "Built a full-stack React and TypeScript interface backed by FastAPI REST endpoints and SQLite storage, rendering interactive KPI trends via Recharts.",
+    highlights: [
+      "Interactive KPI and funnel dashboards built with React, TypeScript, and Recharts",
+      "REST API endpoints engineered with FastAPI to process traffic trends and user activity",
+      "Campaign attribution tracking across search, social, and referral channels",
+      "Relational metrics persistence powered by SQLite for campaign reporting",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "SQLite",
+      "Recharts",
+      "REST APIs",
+    ],
+    image: "/images/projects/pulsemetrics.png",
+    imageAlt:
+      "PulseMetrics analytics dashboard preview displaying traffic trends, KPI metrics, and campaign attribution",
+    githubUrl: "https://github.com/architgupta188/Pulse-Metrics",
+    liveUrl: null,
+    statusLabel: "Full-Stack & Analytics",
   },
   {
     id: "dsa-tracker",
@@ -157,7 +189,7 @@ export const PROJECTS: ProjectEntry[] = [
     image: "/images/projects/movie-ratings-clustering.png",
     imageAlt:
       "Statistical analysis and clustering preview showing scatter plot clusters and movie rating distributions in R",
-    githubUrl: null,
+    githubUrl: "https://github.com/architgupta188/Investigative_Statistical_Analysis_R",
     liveUrl: null,
     statusLabel: "Data Science",
   },
@@ -187,33 +219,6 @@ export const PROJECTS: ProjectEntry[] = [
     githubUrl: null,
     liveUrl: null,
     statusLabel: "Academic Project",
-  },
-  {
-    id: "more-projects-coming-soon",
-    slug: "more-projects-coming-soon",
-    title: "More Projects Coming Soon",
-    shortTitle: "More Coming Soon",
-    category: "Upcoming",
-    categories: ["Upcoming"],
-    description:
-      "A placeholder for upcoming development and technical experiments.",
-    problem:
-      "Ongoing coursework, hackathons, and independent engineering builds are actively in progress.",
-    solution:
-      "This slot is reserved for upcoming full-stack applications, data engineering experiments, and software testing projects as they reach completion.",
-    highlights: [
-      "Reserved slot for forthcoming software engineering and data science builds",
-      "Centralized data schema in data/projects.ts makes adding new entries straightforward",
-      "Ready to link GitHub repositories, live demos, and screenshots once published",
-    ],
-    technologies: ["Software Development", "Data Science", "Testing"],
-    image: "/images/projects/coming-soon.png",
-    imageAlt:
-      "Architectural blueprint placeholder card for upcoming software and data science projects",
-    githubUrl: null,
-    liveUrl: null,
-    isPlaceholder: true,
-    statusLabel: "In Progress",
   },
 ]
 

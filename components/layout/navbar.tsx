@@ -2,8 +2,9 @@
 
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowUpRight, Menu, X } from "lucide-react"
+import { ArrowUpRight, Github, Linkedin, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
+import { SOCIAL_LINKS } from "@/data/social-links"
 import {
   ScrollTrigger,
   ensureGsapRegistered,
@@ -80,6 +81,11 @@ export function Navbar() {
     scrollToTarget(id === "home" ? 0 : `#${id}`, id === "home" ? 0 : 76)
   }
 
+  const visibleSocials = React.useMemo(
+    () => SOCIAL_LINKS.filter((link) => link.visible && link.href),
+    []
+  )
+
   return (
     <>
       <header
@@ -140,6 +146,25 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            {visibleSocials.map((link) => (
+              <a
+                key={link.id}
+                href={link.href ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                title={link.label}
+                data-cursor="interactive"
+                className="hidden h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--accent)] hover:bg-[var(--bg-secondary)] xl:inline-flex"
+              >
+                {link.id === "github" ? (
+                  <Github className="h-[18px] w-[18px]" aria-hidden="true" />
+                ) : (
+                  <Linkedin className="h-[18px] w-[18px]" aria-hidden="true" />
+                )}
+              </a>
+            ))}
+
             <ThemeToggle />
 
             <a
@@ -210,7 +235,25 @@ export function Navbar() {
               })}
             </nav>
 
-            <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
+            <div className="mt-8 space-y-3 border-t border-[var(--border-subtle)] pt-6">
+              <div className="grid grid-cols-2 gap-2.5">
+                {visibleSocials.map((link) => (
+                  <a
+                    key={link.id}
+                    href={link.href ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+                  >
+                    {link.id === "github" ? (
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Linkedin className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
               <a
                 href="#contact"
                 onClick={(e) => {

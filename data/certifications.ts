@@ -24,9 +24,9 @@ export const CERTIFICATIONS: CertificationEntry[] = [
       "Prompt Engineering",
       "Responsible AI Evaluation",
     ],
-    // Add official Coursera / Credly verification URL when supplied
-    verificationUrl: null,
-    issueDateLabel: "Verification link pending",
+    verificationUrl:
+      "https://drive.google.com/file/d/1Wl7KvU7AANhK9ilpln4yk6IFziDueYr8/view?usp=share_link",
+    issueDateLabel: "Verified · Google & Coursera",
   },
   {
     id: "atlassian-agile-pm",
@@ -41,8 +41,25 @@ export const CERTIFICATIONS: CertificationEntry[] = [
       "Backlog & Sprint Planning",
       "Cross-Functional Team Workflows",
     ],
-    // Add official verification URL when supplied
-    verificationUrl: null,
-    issueDateLabel: "Verification link pending",
+    verificationUrl:
+      "https://drive.google.com/file/d/1aciWtUJilKHNB-OQF-In2Fkh8UA-1Ic6/view?usp=sharing",
+    issueDateLabel: "Verified · Atlassian & LinkedIn Learning",
+  },
+  {
+    id: "3d-modeling-python",
+    title: "3D Modeling with Python",
+    issuer: "Coursera (Computational Design)",
+    iconPath: "/icons/skills/python.svg",
+    thumbnailPath: "/images/certificates/3d-modeling-python.png",
+    thumbnailAlt:
+      "Certificate preview card for 3D Modeling with Python on Coursera",
+    focusAreas: [
+      "Python Scripting",
+      "Computational Design",
+      "Parametric 3D Modeling",
+    ],
+    verificationUrl:
+      "https://drive.google.com/file/d/1h6NLyBCKMPe7zQhscrQFhyguzLzqbbe_/view?usp=share_link",
+    issueDateLabel: "Verified · Coursera",
   },
 ]

@@ -96,12 +96,12 @@ export function AboutSection() {
 
           <div className="about-reveal grid min-w-0 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             <div className="surface-card overflow-hidden rounded-2xl">
-              <div className="aspect-[3/2] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#141226]">
+              <div className="aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#141226]">
                 <img
-                  src="/images/hero/developer-workspace.jpg"
-                  alt="Neon-lit pixel-art developer desk illustration"
-                  width={840}
-                  height={564}
+                  src="/images/about/github-banner.jpg"
+                  alt="Retro pixel-art developer desk banner from Archit Gupta's GitHub profile"
+                  width={720}
+                  height={406}
                   loading="lazy"
                   className="h-full w-full object-cover object-center"
                 />
@@ -133,7 +133,7 @@ export function AboutSection() {
                 <p className="mt-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Location
                 </p>
-                <p className="font-heading mt-1 text-sm font-semibold text-[var(--text-primary)]">
+                <p className="font-heading mt-1 whitespace-pre-line text-sm font-semibold leading-snug text-[var(--text-primary)]">
                   {PERSONAL_INFO.location}
                 </p>
               </div>

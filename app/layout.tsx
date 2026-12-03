@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Anton, Manrope, Poppins } from "next/font/google"
+import { Manrope, Poppins } from "next/font/google"
 import { ThemeProvider } from "@/components/layout/theme-provider"
 import "./globals.css"
 
@@ -17,13 +17,6 @@ const poppins = Poppins({
   display: "swap",
 })
 
-const anton = Anton({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-anton",
-  display: "swap",
-})
-
 export const metadata: Metadata = {
   title: "Archit Gupta | Software Developer & Computer Science Student",
   description:
@@ -35,10 +28,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero/developer-workspace.jpg",
-        width: 840,
-        height: 564,
-        alt: "Pixel-art coding workspace illustration for Archit Gupta's developer portfolio",
+        url: "/images/about/github-banner.jpg",
+        width: 720,
+        height: 406,
+        alt: "Retro pixel-art developer desk banner for Archit Gupta's portfolio",
       },
     ],
   },
@@ -47,7 +40,7 @@ export const metadata: Metadata = {
     title: "Archit Gupta | Software Developer & Computer Science Student",
     description:
       "Portfolio of Archit Gupta — Computer Science (Data Science) student building practical software across web and data.",
-    images: ["/images/hero/developer-workspace.jpg"],
+    images: ["/images/about/github-banner.jpg"],
   },
   icons: {
     icon: "/favicon.svg",
@@ -81,7 +74,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${poppins.variable} ${anton.variable}`}
+      className={`${manrope.variable} ${poppins.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
