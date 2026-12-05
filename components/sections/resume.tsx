@@ -4,8 +4,9 @@ import * as React from "react"
 import { Download, ExternalLink, Eye, FileText, Info } from "lucide-react"
 import { PERSONAL_INFO } from "@/data/personal"
 import { Button } from "@/components/ui/button"
+import { KineticHeading } from "@/components/ui/kinetic-heading"
 import { Modal } from "@/components/ui/modal"
-import { ensureGsapRegistered, gsap, useGSAP } from "@/lib/gsap"
+import { initSectionMotion, useGSAP } from "@/lib/gsap"
 
 export function ResumeSection() {
   const [pdfAvailable, setPdfAvailable] = React.useState(false)
@@ -38,36 +39,7 @@ export function ResumeSection() {
   }, [])
 
   useGSAP(
-    () => {
-      ensureGsapRegistered()
-      const mm = gsap.matchMedia()
-
-      mm.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          motion: "(prefers-reduced-motion: no-preference)",
-        },
-        (context) => {
-          if (context.conditions?.reduceMotion) return
-
-          gsap.from(".resume-reveal", {
-            autoAlpha: 0,
-            y: 22,
-            stagger: 0.08,
-            duration: 0.65,
-            ease: "power2.out",
-            clearProps: "transform,opacity,visibility",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 80%",
-              once: true,
-            },
-          })
-        }
-      )
-
-      return () => mm.revert()
-    },
+    () => initSectionMotion(sectionRef.current, { revealSelector: ".resume-reveal" }),
     { scope: sectionRef }
   )
 
@@ -85,7 +57,7 @@ export function ResumeSection() {
     <section
       id="resume"
       ref={sectionRef}
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-20 sm:py-28"
+      className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/48 py-20 sm:py-28"
     >
       <div className="section-container">
         <div className="resume-reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -93,9 +65,10 @@ export function ResumeSection() {
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
               Resume
             </span>
-            <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]">
-              Preview &amp; download curriculum vitae
-            </h2>
+            <KineticHeading
+              text="Preview & download curriculum vitae"
+              className="font-heading mt-2 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]"
+            />
             <p className="mt-3 max-w-2xl text-base text-[var(--text-muted)]">
               Inspect the embedded resume document directly in the browser or download a copy for offline review.
             </p>
@@ -104,6 +77,7 @@ export function ResumeSection() {
           <div className="flex flex-wrap gap-3">
             <Button
               variant="secondary"
+              className="liquid-glass liquid-glass-interactive border-white/25"
               onClick={() => setPreviewOpen(true)}
             >
               <Eye className="h-4 w-4" aria-hidden="true" />
@@ -115,7 +89,7 @@ export function ResumeSection() {
                 href={PERSONAL_INFO.resume.pdfPath}
                 download="Archit_Gupta_Resume.pdf"
                 data-cursor="interactive"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[var(--text-primary)] bg-[var(--text-primary)] px-5 text-[15px] font-medium text-[var(--bg-primary)] transition-all hover:-translate-y-px hover:border-[var(--accent-strong)] hover:bg-[var(--accent-strong)] hover:text-white"
+                className="liquid-glass-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 text-[15px] font-medium"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Download Resume
@@ -139,7 +113,7 @@ export function ResumeSection() {
           </div>
         )}
 
-        <div className="resume-reveal surface-card mt-10 overflow-hidden rounded-2xl">
+        <div className="resume-reveal liquid-glass mt-10 overflow-hidden rounded-2xl">
           {pdfAvailable ? (
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] px-5 py-3.5">

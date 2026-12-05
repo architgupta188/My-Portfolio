@@ -7,8 +7,9 @@ import {
   type CertificationEntry,
 } from "@/data/certifications"
 import { Button } from "@/components/ui/button"
+import { KineticHeading } from "@/components/ui/kinetic-heading"
 import { Modal } from "@/components/ui/modal"
-import { ensureGsapRegistered, gsap, useGSAP } from "@/lib/gsap"
+import { initSectionMotion, useGSAP } from "@/lib/gsap"
 
 export function CertificationsSection() {
   const [selectedCert, setSelectedCert] =
@@ -16,36 +17,7 @@ export function CertificationsSection() {
   const sectionRef = React.useRef<HTMLElement | null>(null)
 
   useGSAP(
-    () => {
-      ensureGsapRegistered()
-      const mm = gsap.matchMedia()
-
-      mm.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          motion: "(prefers-reduced-motion: no-preference)",
-        },
-        (context) => {
-          if (context.conditions?.reduceMotion) return
-
-          gsap.from(".cert-reveal", {
-            autoAlpha: 0,
-            y: 22,
-            stagger: 0.08,
-            duration: 0.65,
-            ease: "power2.out",
-            clearProps: "transform,opacity,visibility",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 80%",
-              once: true,
-            },
-          })
-        }
-      )
-
-      return () => mm.revert()
-    },
+    () => initSectionMotion(sectionRef.current, { revealSelector: ".cert-reveal" }),
     { scope: sectionRef }
   )
 
@@ -53,18 +25,19 @@ export function CertificationsSection() {
     <section
       id="certifications"
       ref={sectionRef}
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-20 sm:py-28"
+      className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/48 py-20 sm:py-28"
     >
       <div className="section-container">
         <div className="cert-reveal">
           <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
             Certifications
           </span>
-          <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]">
-            Verified credentials &amp; learning tracks
-          </h2>
+          <KineticHeading
+            text="Verified credentials & learning tracks"
+            className="font-heading mt-2 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]"
+          />
           <p className="mt-3 max-w-2xl text-base text-[var(--text-muted)]">
-            Completed certifications in applied AI workflows and Agile software project management, with official credential links available for inspection.
+            Completed certifications spanning AI &amp; machine learning, Agile project delivery, computational design, and well-being foundations, with official credentials linked for inspection.
           </p>
         </div>
 
@@ -72,93 +45,93 @@ export function CertificationsSection() {
           {CERTIFICATIONS.map((cert) => (
             <article
               key={cert.id}
-              className="surface-card surface-card-interactive group flex flex-col overflow-hidden rounded-2xl"
+              className="liquid-glass liquid-glass-interactive group flex h-full flex-col overflow-hidden rounded-2xl"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedCert(cert)}
-                data-cursor="interactive"
-                aria-label={`Preview ${cert.title}`}
-                className="relative aspect-[3/2] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] text-left"
-              >
-                <img
-                  src={cert.thumbnailPath}
-                  alt={cert.thumbnailAlt}
-                  width={1200}
-                  height={800}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(cert)}
+                  data-cursor="interactive"
+                  aria-label={`Preview ${cert.title}`}
+                  className="relative aspect-[3/2] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] text-left"
+                >
+                  <img
+                    src={cert.thumbnailPath}
+                    alt={cert.thumbnailAlt}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </button>
 
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2">
-                      <img
-                        src={cert.iconPath}
-                        alt={`${cert.issuer} logo`}
-                        width={24}
-                        height={24}
-                        loading="lazy"
-                        className="h-6 w-6 object-contain"
-                      />
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2">
+                        <img
+                          src={cert.iconPath}
+                          alt={`${cert.issuer} logo`}
+                          width={24}
+                          height={24}
+                          loading="lazy"
+                          className="h-6 w-6 object-contain"
+                        />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-strong)]">
+                          {cert.issuer}
+                        </p>
+                        <p className="text-xs text-[var(--text-muted)]">
+                          {cert.issueDateLabel}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-strong)]">
-                        {cert.issuer}
-                      </p>
-                      <p className="text-xs text-[var(--text-muted)]">
-                        {cert.issueDateLabel}
-                      </p>
+
+                    <h3 className="font-heading mt-4 text-xl font-semibold text-[var(--text-primary)]">
+                      {cert.title}
+                    </h3>
+
+                    <div data-motion-stagger className="mt-4 flex flex-wrap gap-1.5">
+                      {cert.focusAreas.map((area) => (
+                        <span
+                          key={area}
+                          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
+                        >
+                          {area}
+                        </span>
+                      ))}
                     </div>
                   </div>
 
-                  <h3 className="font-heading mt-4 text-xl font-semibold text-[var(--text-primary)]">
-                    {cert.title}
-                  </h3>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {cert.focusAreas.map((area) => (
-                      <span
-                        key={area}
-                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
-                      >
-                        {area}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    onClick={() => setSelectedCert(cert)}
-                  >
-                    <Eye className="h-4 w-4" aria-hidden="true" />
-                    View Certificate
-                  </Button>
-
-                  {cert.verificationUrl ? (
-                    <a
-                      href={cert.verificationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor="interactive"
-                      className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => setSelectedCert(cert)}
                     >
-                      Verify Credential
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-dashed border-[var(--border-subtle)] px-3.5 text-xs font-medium text-[var(--text-muted)]">
-                      <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                      Verification link pending
-                    </span>
-                  )}
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                      View Certificate
+                    </Button>
+
+                    {cert.verificationUrl ? (
+                      <a
+                        href={cert.verificationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="interactive"
+                        className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+                      >
+                        Verify Credential
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-dashed border-[var(--border-subtle)] px-3.5 text-xs font-medium text-[var(--text-muted)]">
+                        <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                        Verification link pending
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
             </article>
           ))}
         </div>

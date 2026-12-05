@@ -15,9 +15,9 @@ export function SkillCard({ skill }: SkillCardProps) {
       data-flip-id={skill.id}
       tabIndex={0}
       aria-label={`${skill.name} — ${skill.category}`}
-      className="skill-flip-item surface-card surface-card-interactive group flex items-center gap-3 rounded-xl px-3.5 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      className="skill-flip-item liquid-glass liquid-glass-interactive group flex items-center gap-3 rounded-xl px-3.5 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
     >
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-1.5 transition-colors duration-200 group-hover:border-[var(--accent)]/50">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/85 p-1.5 transition-colors duration-200 group-hover:border-[var(--accent)]/50">
         <img
           src={skill.iconPath}
           alt={`${skill.name} logo`}

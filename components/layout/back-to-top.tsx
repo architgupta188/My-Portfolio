@@ -32,7 +32,7 @@ export function BackToTop() {
           onClick={() => scrollToTarget(0, 0)}
           data-cursor="interactive"
           aria-label="Scroll back to top"
-          className="fixed bottom-5 right-5 z-30 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-lg transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-secondary)]"
+          className="liquid-glass liquid-glass-interactive fixed bottom-5 right-5 z-30 inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--text-primary)]"
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </motion.button>

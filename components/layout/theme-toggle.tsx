@@ -16,7 +16,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={isDark}
       className={cn(
-        "inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--accent)] hover:bg-[var(--bg-secondary)] active:scale-[0.97]",
+        "inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--text-primary)]/10 bg-[var(--text-primary)]/[0.05] text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--accent)] hover:bg-[var(--text-primary)]/[0.1] active:scale-[0.97] dark:border-white/15 dark:bg-white/[0.07] dark:hover:bg-white/[0.14]",
         className
       )}
     >

@@ -7,10 +7,12 @@ import {
   type SkillCategory,
 } from "@/data/skills"
 import { SkillCard } from "@/components/ui/skill-card"
+import { KineticHeading } from "@/components/ui/kinetic-heading"
 import {
   Flip,
   ensureGsapRegistered,
   gsap,
+  initSectionMotion,
   prefersReducedMotion,
   useGSAP,
 } from "@/lib/gsap"
@@ -50,36 +52,7 @@ export function SkillsSection() {
   )
 
   useGSAP(
-    () => {
-      ensureGsapRegistered()
-      const mm = gsap.matchMedia()
-
-      mm.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          motion: "(prefers-reduced-motion: no-preference)",
-        },
-        (context) => {
-          if (context.conditions?.reduceMotion) return
-
-          gsap.from(".skills-reveal", {
-            autoAlpha: 0,
-            y: 22,
-            stagger: 0.06,
-            duration: 0.6,
-            ease: "power2.out",
-            clearProps: "transform,opacity,visibility",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 78%",
-              once: true,
-            },
-          })
-        }
-      )
-
-      return () => mm.revert()
-    },
+    () => initSectionMotion(sectionRef.current, { revealSelector: ".skills-reveal" }),
     { scope: sectionRef }
   )
 
@@ -108,11 +81,11 @@ export function SkillsSection() {
       onEnter: (elements) =>
         gsap.fromTo(
           elements,
-          { autoAlpha: 0, scale: 0.96 },
+          { autoAlpha: 0, y: 8 },
           {
             autoAlpha: 1,
-            scale: 1,
-            duration: 0.3,
+            y: 0,
+            duration: 0.32,
             ease: "power2.out",
             clearProps: "all",
           }
@@ -139,22 +112,24 @@ export function SkillsSection() {
     <section
       id="skills"
       ref={sectionRef}
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-20 sm:py-28"
+      className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/48 py-20 sm:py-28"
     >
       <div className="section-container">
         <div className="skills-reveal">
           <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
             Technical Skills
           </span>
-          <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]">
-            Languages, frameworks, data &amp; tooling
-          </h2>
+          <KineticHeading
+            text="Languages, frameworks, data & tooling"
+            className="font-heading mt-2 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]"
+          />
           <p className="mt-3 max-w-2xl text-base text-[var(--text-muted)]">
             Technologies I actively use across full-stack web engineering, algorithmic problem solving, data analytics, and software testing.
           </p>
 
           <div
             role="tablist"
+            data-motion-stagger
             aria-label="Filter technical skills by category"
             className="mt-7 flex flex-wrap items-center gap-2"
           >
@@ -201,7 +176,7 @@ export function SkillsSection() {
             <div className="space-y-8">
               <div>
                 {renderGroupHeader("Languages", byCategory.Languages.length)}
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                <div data-motion-stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                   {byCategory.Languages.map((skill) => (
                     <SkillCard key={skill.id} skill={skill} />
                   ))}
@@ -211,7 +186,7 @@ export function SkillsSection() {
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-6">
                 <div>
                   {renderGroupHeader("Frontend", byCategory.Frontend.length)}
-                  <div className="grid grid-cols-2 gap-3">
+                  <div data-motion-stagger className="grid grid-cols-2 gap-3">
                     {byCategory.Frontend.map((skill) => (
                       <SkillCard key={skill.id} skill={skill} />
                     ))}
@@ -220,7 +195,7 @@ export function SkillsSection() {
 
                 <div>
                   {renderGroupHeader("Backend", byCategory.Backend.length)}
-                  <div className="grid grid-cols-2 gap-3">
+                  <div data-motion-stagger className="grid grid-cols-2 gap-3">
                     {byCategory.Backend.map((skill) => (
                       <SkillCard key={skill.id} skill={skill} />
                     ))}
@@ -231,7 +206,7 @@ export function SkillsSection() {
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-6">
                 <div className="lg:col-span-5">
                   {renderGroupHeader("Database", byCategory.Database.length)}
-                  <div className="grid grid-cols-2 gap-3">
+                  <div data-motion-stagger className="grid grid-cols-2 gap-3">
                     {byCategory.Database.map((skill) => (
                       <SkillCard key={skill.id} skill={skill} />
                     ))}
@@ -240,7 +215,7 @@ export function SkillsSection() {
 
                 <div className="lg:col-span-7">
                   {renderGroupHeader("Libraries", byCategory.Libraries.length)}
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <div data-motion-stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {byCategory.Libraries.map((skill) => (
                       <SkillCard key={skill.id} skill={skill} />
                     ))}
@@ -250,7 +225,7 @@ export function SkillsSection() {
 
               <div>
                 {renderGroupHeader("Tools", byCategory.Tools.length)}
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                <div data-motion-stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                   {byCategory.Tools.map((skill) => (
                     <SkillCard key={skill.id} skill={skill} />
                   ))}

@@ -19,6 +19,8 @@ import { GitHubSection } from "@/components/sections/github"
 import { ResumeSection } from "@/components/sections/resume"
 import { ContactSection } from "@/components/sections/contact"
 import { ProjectDetailsModal } from "@/components/ui/project-details-modal"
+import { AmbientGlassMesh } from "@/components/ui/ambient-glass-mesh"
+import { MarioCompanion } from "@/components/ui/mario-companion"
 import { ScrollTrigger, ensureGsapRegistered } from "@/lib/gsap"
 
 export function PortfolioShell() {
@@ -58,12 +60,13 @@ export function PortfolioShell() {
         Skip to content
       </a>
 
+      <AmbientGlassMesh />
       <Preloader />
       <ScrollProgress />
       <CustomCursor />
       <Navbar />
 
-      <main id="main-content" ref={mainRef}>
+      <main id="main-content" ref={mainRef} className="relative z-10">
         <HeroSection onSelectProject={setActiveProject} />
         <AboutSection />
         <SkillsSection />
@@ -78,6 +81,7 @@ export function PortfolioShell() {
 
       <Footer />
       <BackToTop />
+      <MarioCompanion modalOpen={Boolean(activeProject)} />
 
       <ProjectDetailsModal
         project={activeProject}

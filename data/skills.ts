@@ -30,28 +30,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const SKILLS: SkillItem[] = [
   // Languages
   {
-    id: "java",
-    name: "Java",
-    category: "Languages",
-    groupLabel: "Languages",
-    iconPath: "/icons/skills/java.svg",
-    description: "Object-oriented programming & DSA foundations",
-  },
-  {
     id: "python",
     name: "Python",
     category: "Languages",
     groupLabel: "Languages",
     iconPath: "/icons/skills/python.svg",
     description: "Data science, backend APIs & scripting",
-  },
-  {
-    id: "c",
-    name: "C",
-    category: "Languages",
-    groupLabel: "Languages",
-    iconPath: "/icons/skills/c3.svg",
-    description: "Low-level memory & core systems concepts",
   },
   {
     id: "cpp",

@@ -6,13 +6,13 @@ import { Download, Search, X } from "lucide-react"
 import {
   PROJECT_CATEGORIES,
   PROJECTS,
-  generateProjectSummaryMarkdown,
   type ProjectCategory,
   type ProjectEntry,
 } from "@/data/projects"
 import { ProjectCard } from "@/components/ui/project-card"
+import { KineticHeading } from "@/components/ui/kinetic-heading"
 import { Button } from "@/components/ui/button"
-import { ensureGsapRegistered, gsap, useGSAP } from "@/lib/gsap"
+import { initSectionMotion, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 
 interface ProjectsSectionProps {
@@ -43,57 +43,15 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   }, [selectedCategory, query])
 
   useGSAP(
-    () => {
-      ensureGsapRegistered()
-      const mm = gsap.matchMedia()
-
-      mm.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          motion: "(prefers-reduced-motion: no-preference)",
-        },
-        (context) => {
-          if (context.conditions?.reduceMotion) return
-
-          gsap.from(".projects-reveal", {
-            autoAlpha: 0,
-            y: 22,
-            stagger: 0.08,
-            duration: 0.65,
-            ease: "power2.out",
-            clearProps: "transform,opacity,visibility",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 78%",
-              once: true,
-            },
-          })
-        }
-      )
-
-      return () => mm.revert()
-    },
+    () => initSectionMotion(sectionRef.current, { revealSelector: ".projects-reveal" }),
     { scope: sectionRef }
   )
-
-  const handleDownloadSummary = () => {
-    const content = generateProjectSummaryMarkdown()
-    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement("a")
-    link.href = url
-    link.download = "Archit_Gupta_Projects_Summary.md"
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    URL.revokeObjectURL(url)
-  }
 
   return (
     <section
       id="projects"
       ref={sectionRef}
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] py-20 sm:py-28"
+      className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/40 py-20 sm:py-28"
     >
       <div className="section-container">
         <div className="projects-reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -101,27 +59,31 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
               Project Exploration
             </span>
-            <h2 className="font-heading mt-2 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]">
-              Selected builds &amp; technical work
-            </h2>
+            <KineticHeading
+              text="Selected builds & technical work"
+              className="font-heading mt-2 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]"
+            />
             <p className="mt-3 max-w-2xl text-base text-[var(--text-muted)]">
               Explore full-stack applications, AI-enabled systems, frontend utilities, data clustering analysis, and computational design experiments.
             </p>
           </div>
 
-          <Button
-            variant="outline"
-            onClick={handleDownloadSummary}
-            aria-label="Download project portfolio summary as Markdown"
+          <a
+            href="/documents/Archit_Gupta_Projects_Summary.pdf"
+            download="Archit_Gupta_Projects_Summary.pdf"
+            data-cursor="interactive"
+            aria-label="Download project portfolio summary as PDF"
+            className="liquid-glass liquid-glass-interactive inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 text-[15px] font-medium text-[var(--text-primary)]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download Project Summary
-          </Button>
+          </a>
         </div>
 
         <div className="projects-reveal mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
+            data-motion-stagger
             aria-label="Filter projects by category"
             className="flex flex-wrap gap-2"
           >

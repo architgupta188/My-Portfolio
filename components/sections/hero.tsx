@@ -77,7 +77,7 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
             }
           : { label: "Download Resume", href: "#resume" }
       }
-      background={isDark ? "#0D0C1B" : "#F1F0FF"}
+      background={isDark ? "rgba(13, 12, 27, 0.45)" : "rgba(241, 240, 255, 0.45)"}
       foreground={isDark ? "#F3F2FF" : "#24213D"}
       accent={isDark ? "#9E95EA" : "#8980C9"}
       borderColor={isDark ? "#2C294D" : "#DDD9F0"}

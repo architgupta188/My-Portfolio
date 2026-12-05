@@ -11,12 +11,20 @@ export interface PersonalInfo {
     institution: string
     degree: string
     specialization: string
+    location: string
     years: string
     expectedGraduation: string
+  }
+  school: {
+    institution: string
+    qualification: string
+    location: string
+    graduationLabel: string
   }
   aboutParagraphs: string[]
   email: string | null
   emailSetupNote: string
+  phone: string | null
   githubUsername: string
   githubUrl: string
   resume: {
@@ -49,8 +57,15 @@ export const PERSONAL_INFO: PersonalInfo = {
     institution: "Manipal University Jaipur",
     degree: "Bachelor of Technology (B.Tech)",
     specialization: "Computer Science and Engineering (Data Science)",
+    location: "Jaipur, Rajasthan, India",
     years: "2023–2027",
     expectedGraduation: "July 2027",
+  },
+  school: {
+    institution: "Delhi Public School",
+    qualification: "Senior Secondary (CBSE)",
+    location: "Dhanbad, Jharkhand, India",
+    graduationLabel: "Graduated 2023",
   },
   aboutParagraphs: [
     "I'm currently pursuing a B.Tech in Computer Science and Engineering (Data Science) at Manipal University Jaipur.",
@@ -60,6 +75,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   ],
   email: "architgupta188@gmail.com",
   emailSetupNote: "Click to copy architgupta188@gmail.com.",
+  phone: "+91 6201813667",
   githubUsername: "architgupta188",
   githubUrl: "https://github.com/architgupta188",
   resume: {

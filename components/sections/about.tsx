@@ -3,10 +3,9 @@
 import * as React from "react"
 import { Briefcase, Code2, Compass, GraduationCap, MapPin } from "lucide-react"
 import { PERSONAL_INFO } from "@/data/personal"
+import { KineticHeading } from "@/components/ui/kinetic-heading"
 import {
-  ScrollTrigger,
-  ensureGsapRegistered,
-  gsap,
+  initSectionMotion,
   useGSAP,
 } from "@/lib/gsap"
 
@@ -14,38 +13,7 @@ export function AboutSection() {
   const sectionRef = React.useRef<HTMLElement | null>(null)
 
   useGSAP(
-    () => {
-      ensureGsapRegistered()
-      const mm = gsap.matchMedia()
-
-      mm.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          motion: "(prefers-reduced-motion: no-preference)",
-        },
-        (context) => {
-          if (context.conditions?.reduceMotion) return
-
-          const tl = gsap.timeline({
-            defaults: { duration: 0.65, ease: "power2.out" },
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 78%",
-              once: true,
-            },
-          })
-
-          tl.from(".about-reveal", {
-            autoAlpha: 0,
-            y: 24,
-            stagger: 0.08,
-            clearProps: "transform,opacity,visibility",
-          })
-        }
-      )
-
-      return () => mm.revert()
-    },
+    () => initSectionMotion(sectionRef.current, { revealSelector: ".about-reveal" }),
     { scope: sectionRef }
   )
 
@@ -53,16 +21,17 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] py-20 sm:py-28"
+      className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/40 py-20 sm:py-28"
     >
       <div className="section-container">
         <div className="about-reveal flex flex-col gap-3">
           <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
             About Me
           </span>
-          <h2 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]">
-            Engineering practical software across code and data
-          </h2>
+          <KineticHeading
+            text="Engineering practical software across code and data"
+            className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]"
+          />
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -81,7 +50,7 @@ export function AboutSection() {
               <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Target Opportunities
               </h3>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div data-motion-stagger className="mt-3 flex flex-wrap gap-2">
                 {PERSONAL_INFO.targetRoles.map((role) => (
                   <span
                     key={role}
@@ -95,7 +64,7 @@ export function AboutSection() {
           </div>
 
           <div className="about-reveal grid min-w-0 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            <div className="surface-card overflow-hidden rounded-2xl">
+            <div className="liquid-glass liquid-glass-interactive overflow-hidden rounded-2xl">
               <div className="aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#141226]">
                 <img
                   src="/images/about/github-banner.jpg"
@@ -117,8 +86,8 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
-              <div className="surface-card rounded-2xl p-4">
+            <div data-motion-stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
+              <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4">
                 <GraduationCap className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
                 <p className="mt-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Degree
@@ -128,7 +97,7 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="surface-card rounded-2xl p-4">
+              <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4">
                 <MapPin className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
                 <p className="mt-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Location
@@ -138,7 +107,7 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="surface-card rounded-2xl p-4">
+              <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4">
                 <Code2 className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
                 <p className="mt-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Focus
@@ -148,7 +117,7 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="surface-card rounded-2xl p-4">
+              <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4">
                 <Briefcase className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
                 <p className="mt-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Leadership
@@ -159,7 +128,7 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="surface-card flex items-start gap-3 rounded-2xl p-4">
+            <div className="liquid-glass liquid-glass-interactive flex items-start gap-3 rounded-2xl p-4">
               <Compass className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
               <div>
                 <p className="font-heading text-sm font-semibold text-[var(--text-primary)]">

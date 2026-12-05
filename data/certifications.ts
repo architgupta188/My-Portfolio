@@ -62,4 +62,38 @@ export const CERTIFICATIONS: CertificationEntry[] = [
       "https://drive.google.com/file/d/1h6NLyBCKMPe7zQhscrQFhyguzLzqbbe_/view?usp=share_link",
     issueDateLabel: "Verified · Coursera",
   },
+  {
+    id: "iict-ai-ml-internship",
+    title: "Summer Internship in Artificial Intelligence & Machine Learning",
+    issuer: "Indian Institute of Computing and Technology (IICT)",
+    iconPath: "/icons/skills/iict-ai.svg",
+    thumbnailPath: "/images/certificates/iict-ai-ml.png",
+    thumbnailAlt:
+      "Certificate of Completion for Summer Internship in AI & ML from IICT",
+    focusAreas: [
+      "AI & ML Fundamentals",
+      "Practical ML Applications",
+      "Summer Training · IICT",
+    ],
+    verificationUrl:
+      "https://drive.google.com/file/d/1IPFRi3OtfHS9IcuTcY69RC-2jkr83poE/view?usp=sharing",
+    issueDateLabel: "Verified · June–July 2026",
+  },
+  {
+    id: "mindfulness-wellbeing-foundations",
+    title: "Mindfulness and Well-being: Foundations",
+    issuer: "Rice University & Coursera",
+    iconPath: "/icons/skills/rice-coursera.svg",
+    thumbnailPath: "/images/certificates/mindfulness-foundations.png",
+    thumbnailAlt:
+      "Course certificate preview for Mindfulness and Well-being: Foundations by Rice University",
+    focusAreas: [
+      "Mindfulness Practice",
+      "Focus & Resilience",
+      "Well-being Foundations",
+    ],
+    verificationUrl:
+      "https://drive.google.com/file/d/1rt1K2JuGoTKyD4jHmZIwA6x1Cd6v_Hgx/view?usp=share_link",
+    issueDateLabel: "Verified · Nov 2025",
+  },
 ]

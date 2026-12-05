@@ -11,7 +11,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, onViewDetails }: ProjectCardProps) {
   return (
-    <article className="project-card-item surface-card surface-card-interactive group flex h-full flex-col overflow-hidden rounded-2xl">
+    <article className="project-card-item liquid-glass liquid-glass-interactive group flex h-full flex-col overflow-hidden rounded-2xl">
       <button
         type="button"
         onClick={() => onViewDetails(project)}

@@ -160,8 +160,9 @@ const CSS = [
   ".hrh-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-screw,.hrh-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden;border-radius:2px}",
-  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--font-manrope),'Manrope',var(--font-poppins),ui-sans-serif,system-ui,sans-serif;font-weight:500;line-height:1;letter-spacing:-0.025em;text-transform:uppercase}",
-  ".hrh-ch{display:inline-block}",
+  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;transform-style:preserve-3d;font-family:var(--font-manrope),'Manrope',var(--font-poppins),ui-sans-serif,system-ui,sans-serif;font-weight:500;line-height:1;letter-spacing:-0.025em;text-transform:uppercase}",
+  ".hrh-ch{display:inline-block;transform-style:preserve-3d}",
+  ".hrh-ch-rot{display:inline-block;transform-origin:50% 52%;backface-visibility:visible;will-change:transform,opacity}",
   ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:#141226;border-radius:10px;border:1px solid var(--hrh-border);box-shadow:0 16px 36px -14px rgba(18,16,38,0.42)}",
   ".hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}",
   ".hrh-root[data-ready=true] .hrh-ch{animation:hrh-rise .7s cubic-bezier(.2,.75,.2,1) both}",
@@ -173,17 +174,20 @@ const CSS = [
   ".hrh-nav a:hover{opacity:.7}",
   ".hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}",
   ".hrh-links span{opacity:.75}",
-  ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;padding:var(--hrh-g);padding-bottom:clamp(18px,2.4vw,32px)}",
+  ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;padding:var(--hrh-g);padding-bottom:clamp(18px,2.4vw,32px);transform-origin:50% 80%;will-change:transform,opacity}",
   ".hrh-foot-left{display:flex;flex-direction:column;gap:14px;max-width:34rem}",
   ".hrh-bio{margin:0;font-size:clamp(15px,1.35vw,20px);font-weight:600;line-height:1.3;letter-spacing:-0.01em}",
   ".hrh-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}",
   ".hrh-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform 150ms ease,background-color 150ms ease,border-color 150ms ease,color 150ms ease}",
-  ".hrh-btn-primary{background:var(--hrh-fg);color:var(--hrh-bg);border:1px solid var(--hrh-fg)}",
-  ".hrh-btn-primary:hover{background:var(--hrh-accent);border-color:var(--hrh-accent);color:#FFFFFF;transform:translateY(-1px)}",
-  ".hrh-btn-secondary{background:transparent;color:var(--hrh-fg);border:1px solid var(--hrh-border)}",
-  ".hrh-btn-secondary:hover{border-color:var(--hrh-accent);transform:translateY(-1px)}",
+  ".hrh-btn-primary{background-color:rgba(36,33,61,0.78);background-image:linear-gradient(145deg,rgba(255,255,255,0.22) 0%,rgba(255,255,255,0.04) 60%,rgba(137,128,201,0.16) 100%);color:#FFFFFF;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 1px rgba(255,255,255,0.5),0 12px 28px -10px rgba(36,33,61,0.35)}",
+  ".hrh-btn-primary:hover{background-color:rgba(106,95,184,0.86);border-color:rgba(255,255,255,0.52);color:#FFFFFF;box-shadow:inset 0 1px 1.5px rgba(255,255,255,0.75),0 16px 34px -10px rgba(36,33,61,0.42);transform:translateY(-3px)}",
+  "html.dark .hrh-btn-primary{background-color:rgba(124,111,230,0.32);color:#FFFFFF}",
+  "html.dark .hrh-btn-primary:hover{background-color:rgba(158,149,234,0.45)}",
+  ".hrh-btn-secondary{background-color:rgba(255,255,255,0.12);background-image:linear-gradient(140deg,rgba(255,255,255,0.32) 0%,rgba(255,255,255,0.08) 100%);color:var(--hrh-fg);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 1px rgba(255,255,255,0.5),0 10px 24px -12px rgba(36,33,61,0.14)}",
+  "html.dark .hrh-btn-secondary{background-color:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22)}",
+  ".hrh-btn-secondary:hover{border-color:rgba(255,255,255,0.55);box-shadow:inset 0 1px 1.5px rgba(255,255,255,0.75),0 14px 30px -12px rgba(36,33,61,0.22);transform:translateY(-3px)}",
   ".hrh-hint{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;opacity:.82}",
-  ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;color:var(--hrh-accent)}",
+  ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;color:var(--hrh-accent);transform-origin:50% 50%;will-change:transform,opacity}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
   ".hrh-card{position:absolute;left:0;top:0;opacity:0;background:transparent;border:0;padding:0;margin:0;text-align:left;color:inherit;cursor:pointer}",
   ".hrh-card-img{position:relative;overflow:hidden;background:var(--hrh-bg);border-radius:10px;border:1px solid var(--hrh-border)}",
@@ -193,6 +197,7 @@ const CSS = [
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
   "@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}",
   "@keyframes hrh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
+  "@supports (not (hanging-punctuation:first)) and (not (-moz-user-select:none)) and (backdrop-filter:blur(1px)){.hrh-btn-primary,.hrh-btn-secondary{backdrop-filter:blur(20px) saturate(180%) url(#liquid-glass-refract)}}",
   "@media (max-width:719px){.hrh-links{display:none}.hrh-foot{gap:14px}.hrh-hint{display:none}.hrh-backdrop{right:0;width:100vw}.hrh-backdrop img{opacity:0.2}html.dark .hrh-backdrop img{opacity:0.17}}",
   "@media (prefers-reduced-motion:reduce){.hrh-root[data-ready=true] .hrh-ch,.hrh-root[data-ready=true] .hrh-port,.hrh-root[data-ready=true] .hrh-fade{animation:none}}",
 ].join("\n")
@@ -312,6 +317,30 @@ export default function HelixRibbonHero({
 
     const slices = Array.from(screw.children) as HTMLDivElement[]
     const cards = Array.from(grid.children) as HTMLButtonElement[]
+    const charMeta = [
+      ...Array.from(l1.querySelectorAll(".hrh-ch-rot")),
+      ...Array.from(l2.querySelectorAll(".hrh-ch-rot")),
+    ].map((el, idx) => {
+      const seed = ((idx * 37 + 11) % 13) / 12
+      const start = 0.015 + seed * 0.085
+      const end = start + 0.145
+      const dir = idx % 2 === 0 ? 1 : -1
+      const rxMax = dir * (185 + ((idx * 53) % 75))
+      const ryMax = ((idx % 5) - 2) * 16
+      const rzMax = dir * (6 + (idx % 4) * 3)
+      const dyMax = -16 - (idx % 3) * 10
+      const dzMax = -70 - (idx % 4) * 28
+      return {
+        el: el as HTMLSpanElement,
+        start,
+        end,
+        rxMax,
+        ryMax,
+        rzMax,
+        dyMax,
+        dzMax,
+      }
+    })
     const n = ribbon.length
     const S = HELIX.slices
 
@@ -479,36 +508,150 @@ export default function HelixRibbonHero({
       if (!W) return
       const calm = reduced
 
-      // Headline + chrome
+      // Headline + chrome: 3D scroll tumble & fade across all landing elements
       const hd = headline(p)
       const out = calm ? 1 - seg(p, PHASE.calmOut[0], PHASE.calmOut[1]) : 1
-      const shift = W * 0.95
       const z = L.zHead
       const s = L.persp / (L.persp - z)
-      const setHead = (el: HTMLElement, dx: number) => {
-        const x = Number(el.dataset.x) + dx / s
+      const setHead = (el: HTMLElement, visible: boolean) => {
+        const x = Number(el.dataset.x)
         const y = Number(el.dataset.y)
         el.style.transform =
           "translate3d(" + px(x) + "," + px(y) + "," + px(z) + ")"
-        el.style.opacity = calm ? String(out) : hd.gone ? "0" : "1"
+        el.style.opacity = calm ? String(out) : visible ? "1" : "0"
+        el.style.visibility = calm
+          ? out <= 0.01
+            ? "hidden"
+            : "visible"
+          : visible
+            ? "visible"
+            : "hidden"
       }
-      setHead(l1, calm ? 0 : hd.l1 * shift)
-      if (port) setHead(port, calm ? 0 : hd.l1 * shift)
-      setHead(l2, calm ? 0 : hd.l2 * shift)
-      const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1])
-      foot.style.opacity = String(1 - bioT)
-      foot.style.transform = "translateY(" + px(bioT * 40) + ")"
-      foot.style.pointerEvents = bioT > 0.6 ? "none" : "auto"
-      const cT = calm ? 1 - out : seg(p, PHASE.split[0], PHASE.split[0] + 0.08)
-      countEl.style.opacity = String(1 - cT)
-      countEl.style.transform = "translateX(" + px(-cT * 30) + ")"
+      const headVisible = calm ? out > 0.01 : p < 0.25
+      setHead(l1, headVisible)
+      setHead(l2, headVisible)
+
+      for (let i = 0; i < charMeta.length; i++) {
+        const cm = charMeta[i]
+        if (calm) {
+          cm.el.style.transform = ""
+          cm.el.style.opacity = "1"
+          continue
+        }
+        const t = seg(p, cm.start, cm.end)
+        if (t <= 0) {
+          cm.el.style.transform = "translate3d(0,0,0)"
+          cm.el.style.opacity = "1"
+        } else if (t >= 1) {
+          cm.el.style.opacity = "0"
+        } else {
+          const e = easeInOut(t)
+          const fade = 1 - easeInOut(seg(t, 0.35, 1))
+          cm.el.style.opacity = fade.toFixed(3)
+          cm.el.style.transform =
+            "translate3d(0," +
+            px(cm.dyMax * e) +
+            "," +
+            px(cm.dzMax * e) +
+            ") rotateX(" +
+            (cm.rxMax * e).toFixed(2) +
+            "deg) rotateY(" +
+            (cm.ryMax * e).toFixed(2) +
+            "deg) rotateZ(" +
+            (cm.rzMax * e).toFixed(2) +
+            "deg)"
+        }
+      }
+
+      if (port) {
+        const pT = calm ? 1 - out : seg(p, 0.03, 0.21)
+        const pe = easeInOut(pT)
+        const x = Number(port.dataset.x)
+        const y = Number(port.dataset.y)
+        port.style.transform = calm
+          ? "translate3d(" + px(x) + "," + px(y) + "," + px(z) + ")"
+          : "translate3d(" +
+            px(x) +
+            "," +
+            px(y - pe * 24) +
+            "," +
+            px(z - pe * 110) +
+            ") rotateX(" +
+            (pe * 155).toFixed(2) +
+            "deg) rotateY(" +
+            (pe * -24).toFixed(2) +
+            "deg)"
+        port.style.opacity = calm
+          ? String(out)
+          : String(1 - easeInOut(seg(pT, 0.3, 1)))
+        port.style.visibility = pT >= 0.99 ? "hidden" : "visible"
+      }
+
+      const bioT = calm ? 1 - out : seg(p, 0, 0.16)
+      const be = easeInOut(bioT)
+      foot.style.opacity = calm
+        ? String(out)
+        : String(1 - easeInOut(seg(bioT, 0.25, 1)))
+      foot.style.visibility = bioT >= 0.99 ? "hidden" : "visible"
+      foot.style.transform = calm
+        ? "translateY(0)"
+        : "perspective(1000px) translate3d(0," +
+          px(be * 26) +
+          "," +
+          px(be * -110) +
+          ") rotateX(" +
+          (-98 * be).toFixed(2) +
+          "deg)"
+      foot.style.pointerEvents = bioT > 0.5 ? "none" : "auto"
+
+      const cT = calm ? 1 - out : seg(p, 0.02, 0.2)
+      const ce = easeInOut(cT)
+      countEl.style.opacity = calm
+        ? String(out)
+        : String(1 - easeInOut(seg(cT, 0.35, 1)))
+      countEl.style.visibility = cT >= 0.99 ? "hidden" : "visible"
+      countEl.style.transform = calm
+        ? "translate3d(0,0,0)"
+        : "perspective(750px) translate3d(" +
+          px(-ce * 16) +
+          "," +
+          px(-ce * 20) +
+          "," +
+          px(-ce * 75) +
+          ") rotateX(" +
+          (145 * ce).toFixed(2) +
+          "deg) rotateZ(" +
+          (-8 * ce).toFixed(2) +
+          "deg)"
+
       if (backdropRef.current) {
-        const bpOut = calm ? 1 - out : easeOut(seg(p, 0.01, 0.16))
-        backdropRef.current.style.opacity = String(1 - bpOut)
-        backdropRef.current.style.visibility = bpOut >= 0.99 ? "hidden" : "visible"
-        backdropRef.current.style.transform =
-          "translate3d(0," + px(bpOut * -24) + ",0)"
+        const bpOut = calm ? 1 - out : seg(p, 0.01, 0.21)
+        const bpe = easeInOut(bpOut)
+        backdropRef.current.style.opacity = calm
+          ? String(out)
+          : String(1 - easeInOut(seg(bpOut, 0.25, 1)))
+        backdropRef.current.style.visibility =
+          bpOut >= 0.99 ? "hidden" : "visible"
+        backdropRef.current.style.transform = calm
+          ? "translate3d(0,0,0)"
+          : "perspective(1200px) translate3d(" +
+            px(bpe * 34) +
+            "," +
+            px(bpe * -28) +
+            "," +
+            px(bpe * -160) +
+            ") rotateY(" +
+            (bpe * 52).toFixed(2) +
+            "deg) rotateX(" +
+            (bpe * -18).toFixed(2) +
+            "deg) rotateZ(" +
+            (bpe * 5).toFixed(2) +
+            "deg) scale(" +
+            (1 - bpe * 0.12).toFixed(3) +
+            ")"
       }
+      void hd
+      void s
 
       // Helix
       const hx = helix(p)
@@ -605,6 +748,9 @@ export default function HelixRibbonHero({
         el.style.width = px(w)
         el.style.opacity = String(Math.min(1, t * 3))
         img.style.filter = k > 0.01 ? "blur(" + (k * 7).toFixed(2) + "px)" : ""
+        const rotY =
+          L.cols > 1 ? ((col / (L.cols - 1)) * 2 - 1) * 18 * k : 0
+        const rotZ = (i % 2 === 0 ? -4.5 : 4.5) * k
         el.style.transform =
           "translate(" +
           px(x) +
@@ -613,7 +759,11 @@ export default function HelixRibbonHero({
           ") perspective(" +
           px(L.persp) +
           ") rotateX(" +
-          (k * 16).toFixed(2) +
+          (k * 20).toFixed(2) +
+          "deg) rotateY(" +
+          rotY.toFixed(2) +
+          "deg) rotateZ(" +
+          rotZ.toFixed(2) +
           "deg)"
         cap.style.opacity = String(seg(t, 0.8, 1))
       }
@@ -716,7 +866,7 @@ export default function HelixRibbonHero({
         {c === " " ? (
           <span style={{ display: "inline-block", width: "0.14em" }} />
         ) : (
-          c
+          <span className="hrh-ch-rot">{c}</span>
         )}
       </span>
     ))
@@ -781,7 +931,10 @@ export default function HelixRibbonHero({
               style={{ margin: 0 }}
               aria-label={greeting + " " + name}
             >
-              <span data-lead="" style={{ display: "inline-block" }}>
+              <span
+                data-lead=""
+                style={{ display: "inline-block", transformStyle: "preserve-3d" }}
+              >
                 {letters(firstWord + " ", 0.08)}
               </span>
               {letters(
