@@ -66,7 +66,7 @@ export const PROJECTS: ProjectEntry[] = [
     imageAlt:
       "VentureIQ startup validation dashboard preview displaying AI feedback and market analysis interface",
     githubUrl: "https://github.com/architgupta188/Stact-up-Project-Tool",
-    liveUrl: null,
+    liveUrl: "https://stact-up-project-tool.vercel.app",
     statusLabel: "Full-Stack & AI",
   },
   {
@@ -102,7 +102,7 @@ export const PROJECTS: ProjectEntry[] = [
     imageAlt:
       "EcoToy Scanner application preview showing toy sustainability analysis, environmental score, and eco alternatives",
     githubUrl: "https://github.com/architgupta188/ecoscanner",
-    liveUrl: null,
+    liveUrl: "https://ecoscanner-seven.vercel.app",
     statusLabel: "AI & Web App",
   },
   {
@@ -136,7 +136,7 @@ export const PROJECTS: ProjectEntry[] = [
     imageAlt:
       "PulseMetrics analytics dashboard preview displaying traffic trends, KPI metrics, and campaign attribution",
     githubUrl: "https://github.com/architgupta188/Pulse-Metrics",
-    liveUrl: null,
+    liveUrl: "https://pulse-metrics-nine.vercel.app",
     statusLabel: "Full-Stack & Analytics",
   },
   {
