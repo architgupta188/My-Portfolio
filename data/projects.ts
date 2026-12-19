@@ -37,6 +37,42 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 
 export const PROJECTS: ProjectEntry[] = [
   {
+    id: "evently",
+    slug: "evently",
+    title: "Evently — Full-Stack Event Ticket Booking System",
+    shortTitle: "Evently",
+    category: "Full-Stack",
+    categories: ["Full-Stack", "Frontend"],
+    description:
+      "A full-stack event discovery and interactive seat-booking platform with a 2D SVG auditorium map, 5-minute PostgreSQL seat locks, FIFO waitlist alerts, and QR digital tickets.",
+    problem:
+      "Concurrent ticket sales risk double-booking popular seats and leave attendees uncertain about stage sightlines or sold-out availability.",
+    solution:
+      "Built a React 19 and TypeScript storefront paired with a FastAPI and PostgreSQL 17 backend using SELECT FOR UPDATE row locking, partial unique indexes, 5-minute seat locks, and FIFO waitlist workflows.",
+    highlights: [
+      "Interactive 2D SVG auditorium map with View from Seat stage sightlines",
+      "5-minute PostgreSQL temporary seat locks with automatic expiry cleanup",
+      "Transactional SELECT FOR UPDATE concurrency control and FIFO smart waitlist",
+      "Deterministic QR digital tickets, calendar exports, and admin console",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Framer Motion",
+    ],
+    image: "/images/projects/evently.png",
+    imageAlt:
+      "Live Evently storefront screenshot displaying concert and stand-up comedy ticket discovery and event category filters",
+    githubUrl: "https://github.com/architgupta188/Evently",
+    liveUrl: "https://evently-india.vercel.app",
+    statusLabel: "Full-Stack Web App",
+  },
+  {
     id: "ventureiq",
     slug: "ventureiq",
     title: "VentureIQ — AI Startup Validation Platform",
@@ -64,7 +100,7 @@ export const PROJECTS: ProjectEntry[] = [
     ],
     image: "/images/projects/ventureiq.png",
     imageAlt:
-      "VentureIQ startup validation dashboard preview displaying AI feedback and market analysis interface",
+      "Live VentureIQ web application screenshot showing AI startup validation hero and intelligence path selection",
     githubUrl: "https://github.com/architgupta188/Stact-up-Project-Tool",
     liveUrl: "https://stact-up-project-tool.vercel.app",
     statusLabel: "Full-Stack & AI",
@@ -100,7 +136,7 @@ export const PROJECTS: ProjectEntry[] = [
     ],
     image: "/images/projects/ecotoy-scanner.png",
     imageAlt:
-      "EcoToy Scanner application preview showing toy sustainability analysis, environmental score, and eco alternatives",
+      "Live EcoToy Scanner web application screenshot showing AI-powered toy sustainability analysis and impact statistics",
     githubUrl: "https://github.com/architgupta188/ecoscanner",
     liveUrl: "https://ecoscanner-seven.vercel.app",
     statusLabel: "AI & Web App",
@@ -134,7 +170,7 @@ export const PROJECTS: ProjectEntry[] = [
     ],
     image: "/images/projects/pulsemetrics.png",
     imageAlt:
-      "PulseMetrics analytics dashboard preview displaying traffic trends, KPI metrics, and campaign attribution",
+      "Live PulseMetrics analytics dashboard screenshot showing visitor KPIs, conversion rate, Visitors Overview trend graph, and AI Insights",
     githubUrl: "https://github.com/architgupta188/Pulse-Metrics",
     liveUrl: "https://pulse-metrics-nine.vercel.app",
     statusLabel: "Full-Stack & Analytics",
@@ -161,7 +197,7 @@ export const PROJECTS: ProjectEntry[] = [
     technologies: ["HTML", "CSS", "JavaScript", "Local Storage"],
     image: "/images/projects/dsa-tracker.png",
     imageAlt:
-      "DSA Tracker interface showing Striver A2Z roadmap modules, completion checkmarks, and topic progress bars",
+      "Live DSA Tracker interface showing Striver A2Z DSA Progress Tracker modules, task filters, and completion counters",
     githubUrl: null,
     liveUrl: null,
     statusLabel: "Frontend Tool",

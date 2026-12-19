@@ -64,7 +64,7 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
       backdropPortrait="/images/hero/archit-portrait.jpg"
       backdropPortraitAlt="Archit Gupta standing at Manipal University Jaipur"
       projects={helixProjects}
-      count="( 05+ PROJECTS )"
+      count="( 06+ PROJECTS )"
       bio={PERSONAL_INFO.tagline}
       scrollHint="Scroll to explore"
       cta={{ label: "Let's Connect", href: "#contact" }}

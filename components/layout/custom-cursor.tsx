@@ -4,12 +4,11 @@ import * as React from "react"
 import { ensureGsapRegistered, gsap, prefersReducedMotion } from "@/lib/gsap"
 
 /**
- * Subtle desktop-only cursor follower using gsap.quickTo() per gsap-performance guidance.
+ * Minimal desktop-only cursor dot using gsap.quickTo() per gsap-performance guidance.
  * Disabled automatically on touch devices, small screens, and reduced-motion preferences.
  */
 export function CustomCursor() {
   const dotRef = React.useRef<HTMLDivElement | null>(null)
-  const ringRef = React.useRef<HTMLDivElement | null>(null)
   const [enabled, setEnabled] = React.useState(false)
 
   React.useEffect(() => {
@@ -29,22 +28,20 @@ export function CustomCursor() {
   React.useEffect(() => {
     if (!enabled) return
     const dot = dotRef.current
-    const ring = ringRef.current
-    if (!dot || !ring) return
+    if (!dot) return
 
     ensureGsapRegistered()
 
     const xDot = gsap.quickTo(dot, "x", { duration: 0.14, ease: "power3.out" })
     const yDot = gsap.quickTo(dot, "y", { duration: 0.14, ease: "power3.out" })
-    const xRing = gsap.quickTo(ring, "x", { duration: 0.32, ease: "power3.out" })
-    const yRing = gsap.quickTo(ring, "y", { duration: 0.32, ease: "power3.out" })
 
     let visible = false
+    let wasInteractive = false
 
     const setCursorVisible = (show: boolean) => {
       if (visible === show) return
       visible = show
-      gsap.to([dot, ring], {
+      gsap.to(dot, {
         autoAlpha: show ? 1 : 0,
         duration: 0.15,
         overwrite: "auto",
@@ -53,19 +50,23 @@ export function CustomCursor() {
 
     const onMouseMove = (e: MouseEvent) => {
       setCursorVisible(true)
-      const target = (e.target as HTMLElement | null)?.closest(
-        '[data-cursor="interactive"], a, button'
-      ) as HTMLElement | null
+      const isInteractive = Boolean(
+        (e.target as HTMLElement | null)?.closest(
+          '[data-cursor="interactive"], a, button'
+        )
+      )
 
       xDot(e.clientX)
       yDot(e.clientY)
-      xRing(e.clientX)
-      yRing(e.clientY)
-      gsap.to(ring, {
-        scale: target ? 1.4 : 1,
-        duration: 0.2,
-        overwrite: "auto",
-      })
+
+      if (isInteractive !== wasInteractive) {
+        wasInteractive = isInteractive
+        gsap.to(dot, {
+          scale: isInteractive ? 1.35 : 1,
+          duration: 0.18,
+          overwrite: "auto",
+        })
+      }
     }
 
     const onMouseLeave = () => {
@@ -86,12 +87,8 @@ export function CustomCursor() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[60] hidden lg:block">
       <div
-        ref={ringRef}
-        className="fixed left-0 top-0 -ml-4 -mt-4 h-8 w-8 rounded-full border border-[var(--accent)]/60 opacity-0 will-change-transform"
-      />
-      <div
         ref={dotRef}
-        className="fixed left-0 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-[var(--accent)] opacity-0 will-change-transform"
+        className="fixed left-0 top-0 -ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full bg-[var(--accent)] opacity-0 will-change-transform"
       />
     </div>
   )
